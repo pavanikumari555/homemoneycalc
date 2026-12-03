@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T19:52:13.886Z",
+  "updatedAt": "2026-12-03T01:00:31.498Z",
   "policy": {
     "version": 1,
     "automaticAdsenseApplication": false,
@@ -12,13 +12,13 @@
   },
   "proposals": [
     {
-      "id": "proposal-5cc42948f9318cd2ffb3",
-      "digest": "5cc42948f9318cd2ffb34d9cc77357f6767ea00d569386f133c99e6227b5ddbe",
+      "id": "proposal-4005909f85577fede20d",
+      "digest": "4005909f85577fede20db9c361a2fbabdc37303a0419372e985247ebc8e128f9",
       "payload": {
         "kind": "research",
         "topic": "google-search-policy",
-        "created": "2026-11-17",
-        "expires": "2026-12-01",
+        "created": "2026-12-03",
+        "expires": "2026-12-17",
         "title": "Google Search spam policy: source update review",
         "reason": "Observed page content changed. A changed hash does not prove a tax rule or competitor feature changed.",
         "evidence": [
