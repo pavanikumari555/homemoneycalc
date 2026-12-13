@@ -10,8 +10,11 @@
 
 import { FEDERAL_2026, STATES, StateTax, Bracket, LOCAL_INCOME_TAX, LOCAL_TAX_NOTES, LocalIncomeTax } from "./tax2026";
 import { clamp } from "./calc";
+import { FEDERAL_2027, RETIREMENT_LIMIT_2027 } from "./tax2027";
 
 export type FilingStatus = "single" | "married";
+export type TaxYear = 2026 | 2027;
+export const TAX_YEARS: TaxYear[] = [2026, 2027];
 
 export interface PaycheckInput {
   grossAnnual: number; // married: BOTH spouses' wages combined
@@ -28,6 +31,8 @@ export interface PaycheckInput {
   localCode?: string;
   /** User-entered county income tax rate in % (Indiana, or any county). Overrides localCode when > 0. */
   localRatePercent?: number;
+  /** Federal tax year. Default 2026. States always use lib/tax2026.ts (2027 state data not yet added). */
+  taxYear?: TaxYear;
 }
 
 export interface PaycheckResult {
@@ -52,6 +57,8 @@ export interface PaycheckResult {
   federalTaxable: number;
   earners: number; // 1 or 2
   state: StateTax;
+  taxYear: TaxYear; // federal year used
+  retirementLimit: number; // per-person 401(k) limit for that year
 }
 
 /** Progressive tax: each rate applies only to the slice of income in its bracket. */
@@ -151,23 +158,26 @@ export function calcPaycheck(input: PaycheckInput): PaycheckResult {
 
   // 401(k): same % for each earner, IRS limit is per person
   const pct = clamp(input.retirementPercent, 0, 100) / 100;
-  const retirement = wages.reduce((s, w) => s + Math.min(w * pct, RETIREMENT_LIMIT_2026), 0);
-  const retirementCapped = wages.some((w) => w * pct > RETIREMENT_LIMIT_2026);
+  const taxYear: TaxYear = input.taxYear === 2027 ? 2027 : 2026;
+  const F = taxYear === 2027 ? FEDERAL_2027 : FEDERAL_2026;
+  const limit = taxYear === 2027 ? RETIREMENT_LIMIT_2027 : RETIREMENT_LIMIT_2026;
+  const retirement = wages.reduce((s, w) => s + Math.min(w * pct, limit), 0);
+  const retirementCapped = wages.some((w) => w * pct > limit);
 
   const otherPretax = clamp(input.otherPretaxAnnual, 0, Math.max(0, gross - retirement));
   const hsa = clamp(input.hsaAnnual ?? 0, 0, otherPretax);
 
   // Federal income tax: 401(k) and cafeteria-plan deductions both reduce taxable wages
-  const federalTaxable = Math.max(0, gross - retirement - otherPretax - FEDERAL_2026.stdDeduction[status]);
-  const federalTax = bracketTax(federalTaxable, FEDERAL_2026[status]);
+  const federalTaxable = Math.max(0, gross - retirement - otherPretax - F.stdDeduction[status]);
+  const federalTax = bracketTax(federalTaxable, F[status]);
 
   // FICA: 401(k) deferrals are still FICA wages; cafeteria-plan premiums are not.
   // Premiums are split between earners in proportion to wages.
   const ficaByEarner = wages.map((w) => Math.max(0, w - (gross > 0 ? otherPretax * (w / gross) : 0)));
   const ficaWages = ficaByEarner.reduce((s, w) => s + w, 0);
-  const ss = FEDERAL_2026.socialSecurity;
+  const ss = F.socialSecurity;
   const socialSecurity = ficaByEarner.reduce((s, w) => s + Math.min(w, ss.wageBase) * ss.rate, 0); // cap per worker
-  const m = FEDERAL_2026.medicare;
+  const m = F.medicare;
   // Additional Medicare 0.9%: threshold is on the couple's combined wages for joint filers ($250k)
   const medicare = ficaWages * m.rate + Math.max(0, ficaWages - m.additionalThreshold[status]) * m.additionalRate;
 
@@ -223,10 +233,12 @@ export function calcPaycheck(input: PaycheckInput): PaycheckResult {
     statePayrollTotal,
     net,
     effectiveRate: gross > 0 ? taxes / gross : 0,
-    marginalFederal: marginalRate(federalTaxable, FEDERAL_2026[status]),
+    marginalFederal: marginalRate(federalTaxable, F[status]),
     federalTaxable,
     earners: wages.length,
     state,
+    taxYear,
+    retirementLimit: limit,
   };
 }
 

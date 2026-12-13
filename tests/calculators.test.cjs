@@ -367,3 +367,22 @@ test("paycheck registry example matches the page defaults", () => {
   const ex=TOOLS.find((t)=>t.slug==="paycheck-calculator").example.output;
   assert.equal(ex,`$${Math.round(r.net/26).toLocaleString("en-US")} per paycheck`);
 });
+
+test("2027 federal paycheck uses Rev. Proc. 2026-35, SSA 2027 wage base and the 2027 401(k) limit",()=>{
+  const base={payPeriodsPerYear:26,status:"single",stateCode:"TX",retirementPercent:0,otherPretaxAnnual:0,taxYear:2027};
+  // Rev. Proc. 2026-35 Table 3: taxable 83,400 -> 5,987 + 22% x (83,400 - 52,025) = 12,889.50
+  const r=calcPaycheck({...base,grossAnnual:100_000});
+  near(r.federalTaxable,83_400); near(r.federalTax,12_889.5); assert.equal(r.taxYear,2027);
+  // Table 1 (married): taxable 166,800 -> 11,974 + 22% x (166,800 - 104,050) = 25,779
+  near(calcPaycheck({...base,status:"married",grossAnnual:200_000}).federalTax,25_779);
+  // Social Security stops at $192,300 in 2027 (184,500 in 2026)
+  near(calcPaycheck({...base,grossAnnual:250_000}).socialSecurity,192_300*0.062);
+  near(calcPaycheck({...base,taxYear:2026,grossAnnual:250_000}).socialSecurity,184_500*0.062);
+  // 401(k) limit 25,500 in 2027
+  const k=calcPaycheck({...base,grossAnnual:300_000,retirementPercent:20});
+  near(k.retirement,25_500); assert.equal(k.retirementCapped,true); near(k.retirementLimit,25_500);
+  // No taxYear = 2026, same as before
+  near(calcPaycheck({...base,taxYear:undefined,grossAnnual:100_000}).federalTax,calcPaycheck({...base,taxYear:2026,grossAnnual:100_000}).federalTax);
+  // State tax does not change with the federal year
+  near(calcPaycheck({...base,stateCode:"CA",grossAnnual:90_000}).stateTax,calcPaycheck({...base,stateCode:"CA",taxYear:2026,grossAnnual:90_000}).stateTax);
+});

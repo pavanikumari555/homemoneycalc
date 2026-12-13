@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usd, usd0 } from "@/lib/calc";
-import { calcPaycheck, compareStates, FilingStatus } from "@/lib/paycheck";
+import { calcPaycheck, compareStates, FilingStatus, TAX_YEARS } from "@/lib/paycheck";
 import { STATES, LOCAL_INCOME_TAX } from "@/lib/tax2026";
 import { useToolState, n } from "@/lib/useToolState";
 import { NumberField, SelectField, Segmented } from "@/components/calc/Fields";
@@ -12,13 +12,16 @@ import { CalcShell, PanelTitle } from "@/components/calc/CalcShell";
 
 // sp = spouse's part of household wages (0 = one earner, so old share links work the same)
 // hsa = HSA contribution (CA/NJ tax it), lc = Maryland county, lr = typed county rate %
-const DEFAULTS = { g: "75000", st: "CA", f: "single", pp: "26", k: "5", o: "1800", sp: "0", hsa: "0", lc: "typical", lr: "" };
+// ty = federal tax year; build date se default (2027 se pehle 2026), user badal sakta hai
+const BUILD_YEAR = Number((process.env.BUILD_DATE || "2026").slice(0, 4));
+const DEFAULTS = { g: "75000", st: "CA", f: "single", pp: "26", k: "5", o: "1800", sp: "0", hsa: "0", lc: "typical", lr: "", ty: BUILD_YEAR >= 2027 ? "2027" : "2026" };
 const MD_COUNTIES = LOCAL_INCOME_TAX.MD.options;
 const ALLOWED = {
   st: STATES.map((s) => s.code),
   f: ["single", "married"],
   pp: ["52", "26", "24", "12"],
   lc: [...MD_COUNTIES.map((o) => o.code), "custom"],
+  ty: TAX_YEARS.map(String),
 };
 
 const PERIODS = [
@@ -61,6 +64,7 @@ export default function PaycheckCalculator() {
       spouseWages: married ? n(v.sp) : 0,
       localCode: v.st === "MD" && v.lc !== "custom" ? v.lc : undefined,
       localRatePercent: hasLocal && typedRate ? n(v.lr) : undefined,
+      taxYear: v.ty === "2027" ? (2027 as const) : (2026 as const),
     }),
     [v, married, hasLocal, typedRate]
   );
@@ -91,6 +95,12 @@ export default function PaycheckCalculator() {
       inputs={
         <>
           <PanelTitle>Your pay</PanelTitle>
+          <Segmented
+            label="Tax year"
+            value={v.ty === "2027" ? "2027" : "2026"}
+            onChange={(x) => state.set("ty", x)}
+            options={TAX_YEARS.map((y) => ({ value: String(y), label: String(y) }))}
+          />
           <NumberField
             label={married ? "Household wages (gross, per year)" : "Annual salary (gross)"}
             prefix="$"
@@ -162,7 +172,7 @@ export default function PaycheckCalculator() {
             value={v.k}
             onChange={(x) => state.set("k", x)}
             slider={{ min: 0, max: 30, step: 1 }}
-            hint={res.retirementCapped ? `Capped at the 2026 IRS limit of $24,500 per person${res.earners > 1 ? " (each spouse has their own limit)" : ""}. Age 50+ can add catch-up contributions.` : undefined}
+            hint={res.retirementCapped ? `Capped at the ${res.taxYear} IRS limit of ${usd0(res.retirementLimit)} per person${res.earners > 1 ? " (each spouse has their own limit)" : ""}. Age 50+ can add catch-up contributions.` : undefined}
           />
           <NumberField label="Health, dental & other pre-tax" prefix="$" suffix="/yr" value={v.o} onChange={(x) => state.set("o", x)} hint="Your share of premiums, FSA" />
           <NumberField
@@ -177,7 +187,7 @@ export default function PaycheckCalculator() {
       }
       results={
         <>
-          <Notice tone="info"><strong>2026 salary-only estimate.</strong> This estimates annual taxes spread across your paychecks, not your employer&apos;s exact W-4 withholding. Dependents, credits and some local/state rules are excluded. {Number((process.env.BUILD_DATE || "2026").slice(0,4)) > 2026 && <strong>These are 2026 rates; current-year rates need a separate review.</strong>}</Notice>
+          <Notice tone="info"><strong>{res.taxYear} salary-only estimate.</strong> This estimates annual taxes spread across your paychecks, not your employer&apos;s exact W-4 withholding. Dependents, credits and some local/state rules are excluded. {res.taxYear === 2027 ? <strong>Federal tax, Social Security and the 401(k) limit use official 2027 figures. State and local taxes still use 2026 rates until 2027 state rates are published and checked.</strong> : BUILD_YEAR > 2026 && <strong>You picked 2026 rates. Switch to 2027 for this year&apos;s federal figures.</strong>}</Notice>
           <ResultHero
             eyebrow={view === "period" ? `Take-home per paycheck (${periods}×/yr)` : "Take-home per year"}
             sub={
