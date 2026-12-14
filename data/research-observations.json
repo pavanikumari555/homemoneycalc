@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T16:35:36.754Z",
+  "generatedAt": "2026-12-14T17:58:08.873Z",
   "keywordVolumesVerified": false,
   "automatedSearchScraping": false,
   "observations": [
@@ -34,7 +34,7 @@
       "kind": "official",
       "label": "California official annual tax schedules",
       "url": "https://www.ftb.ca.gov/file/personal/tax-calculator-tables-rates.asp",
-      "checkedAt": "2026-12-07T12:01:35.570Z",
+      "checkedAt": "2026-12-14T17:58:08.873Z",
       "previousHash": null,
       "hash": null,
       "excerpt": null,
