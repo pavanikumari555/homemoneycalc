@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T08:49:36.266Z",
+  "updatedAt": "2026-12-18T08:44:43.951Z",
   "policy": {
     "version": 1,
     "automaticAdsenseApplication": false,
@@ -10,30 +10,5 @@
     "financialChangesRequireReview": true,
     "execution": "Only reviewed existing-page SEO title/description strings; research approval creates a task, not a public page."
   },
-  "proposals": [
-    {
-      "id": "proposal-4005909f85577fede20d",
-      "digest": "4005909f85577fede20db9c361a2fbabdc37303a0419372e985247ebc8e128f9",
-      "payload": {
-        "kind": "research",
-        "topic": "google-search-policy",
-        "created": "2026-12-03",
-        "expires": "2026-12-17",
-        "title": "Google Search spam policy: source update review",
-        "reason": "Observed page content changed. A changed hash does not prove a tax rule or competitor feature changed.",
-        "evidence": [
-          {
-            "url": "https://developers.google.com/search/docs/essentials/spam-policies",
-            "observation": "Public page text changed since previous successful observation; verify the actual change and effective date before using it."
-          }
-        ],
-        "reviewChecklist": [
-          "Linked source kholkar actual relevant change verify karein.",
-          "Effective date aur affected calculators check karein.",
-          "Approval sirf research task accept karega; financial content auto publish nahi hoga."
-        ],
-        "outcome": "Create an approved research task; source-code implementation still requires a concrete reviewed change."
-      }
-    }
-  ]
+  "proposals": []
 }
