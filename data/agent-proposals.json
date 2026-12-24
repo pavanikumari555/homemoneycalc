@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T09:04:03.533Z",
+  "updatedAt": "2026-12-24T09:15:54.793Z",
   "policy": {
     "version": 1,
     "automaticAdsenseApplication": false,
@@ -10,5 +10,30 @@
     "financialChangesRequireReview": true,
     "execution": "Only reviewed existing-page SEO title/description strings; research approval creates a task, not a public page."
   },
-  "proposals": []
+  "proposals": [
+    {
+      "id": "proposal-23e2776fedf743e4f00f",
+      "digest": "23e2776fedf743e4f00f00defcb67020d242e8eecb7ada9da13c96c3d46c8fa7",
+      "payload": {
+        "kind": "research",
+        "topic": "smartasset-paycheck",
+        "created": "2026-12-24",
+        "expires": "2027-01-07",
+        "title": "SmartAsset paycheck calculator: source update review",
+        "reason": "Observed page content changed. A changed hash does not prove a tax rule or competitor feature changed.",
+        "evidence": [
+          {
+            "url": "https://smartasset.com/taxes/paycheck-calculator",
+            "observation": "Public page text changed since previous successful observation; verify the actual change and effective date before using it."
+          }
+        ],
+        "reviewChecklist": [
+          "Linked source kholkar actual relevant change verify karein.",
+          "Effective date aur affected calculators check karein.",
+          "Approval sirf research task accept karega; financial content auto publish nahi hoga."
+        ],
+        "outcome": "Create an approved research task; source-code implementation still requires a concrete reviewed change."
+      }
+    }
+  ]
 }
