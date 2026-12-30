@@ -128,10 +128,33 @@ export default function Page() {
         <li>$20/hour ≈ $41,600 a year</li>
         <li>$25/hour ≈ $52,000 a year</li>
         <li>$30/hour ≈ $62,400 a year</li>
-        <li>$50,000 a year ≈ $24.04/hour</li>
-        <li>$75,000 a year ≈ $36.06/hour</li>
-        <li>$100,000 a year ≈ $48.08/hour</li>
       </ul>
+
+      <h2>Salary to hourly pay by work schedule</h2>
+      <p>Compare gross pay over 52 paid weeks. Each column spreads the same fixed salary across different hours, without extra overtime pay.</p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm tabular-nums">
+          <caption>Hourly equivalent by weekly hours, before taxes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Annual salary</th>
+              {[35, 40, 45].map(hours => <th key={hours} scope="col">{hours} hrs</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {[40000, 50000, 60000, 65000, 75000, 80000, 100000].map(amount => (
+              <tr key={amount}>
+                <th scope="row">${amount.toLocaleString("en-US")}</th>
+                {[35, 40, 45].map(hoursPerWeek => (
+                  <td key={hoursPerWeek}>
+                    {usd(calcSalary({ mode: "salary", amount, hoursPerWeek, weeksPerYear: 52, overtimeHoursPerWeek: 0 }).hourly)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Comparing a salaried job with an hourly one</h2>
       <p>

@@ -386,3 +386,10 @@ test("2027 federal paycheck uses Rev. Proc. 2026-35, SSA 2027 wage base and the 
   // State tax does not change with the federal year
   near(calcPaycheck({...base,stateCode:"CA",grossAnnual:90_000}).stateTax,calcPaycheck({...base,stateCode:"CA",taxYear:2026,grossAnnual:90_000}).stateTax);
 });
+
+test("public calculator dates start at release and retain later edits", () => {
+  const { publicUpdated, ALL_TOOLS } = require("../lib/site.ts");
+  const tool = { ...ALL_TOOLS[0], added: "2026-11-16", updated: "2026-10-30" };
+  assert.equal(publicUpdated(tool), "2026-11-16");
+  assert.equal(publicUpdated({ ...tool, updated: "2026-12-01" }), "2026-12-01");
+});

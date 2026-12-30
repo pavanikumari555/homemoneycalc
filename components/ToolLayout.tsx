@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE, getTool, isReleased } from "@/lib/site";
+import { SITE, getTool, isReleased, publicUpdated } from "@/lib/site";
 import { ToolSchema, FaqSchema, BreadcrumbSchema, FaqItem } from "./StructuredData";
 import FaqSection from "./FaqSection";
 import RelatedTools from "./RelatedTools";
@@ -56,7 +56,7 @@ export default function ToolLayout({ slug, h1, intro, answer, calculator, childr
 
   return (
     <>
-      <ToolSchema name={tool.title} description={tool.blurb} path={path} dateModified={tool.updated} />
+      <ToolSchema name={tool.title} description={tool.blurb} path={path} dateModified={publicUpdated(tool)} />
       <FaqSchema items={faqs} />
       <BreadcrumbSchema toolName={tool.shortTitle} path={path} />
 
@@ -86,7 +86,7 @@ export default function ToolLayout({ slug, h1, intro, answer, calculator, childr
                 <FavoriteButton slug={slug} />
                 {TAX_TOOLS.has(slug) && <TaxDatesButton events={TAX_DATES_2027} />}
                 <span>
-                  Updated {formatDate(tool.updated)} ·{" "}
+                  Updated {formatDate(publicUpdated(tool))} ·{" "}
                   <Link href="/methodology/" className="underline underline-offset-2 hover:text-ivy-600">
                     How we calculate
                   </Link>

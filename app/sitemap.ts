@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE, TOOLS } from "@/lib/site";
+import { SITE, TOOLS, publicUpdated } from "@/lib/site";
 
 // Static export: build ke waqt ek baar file ban jaati hai (Next.js 16 me zaroori)
 export const dynamic = "force-static";
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages = TOOLS.map((t) => ({
     url: `${SITE.url}/${t.slug}/`,
-    lastModified: new Date(t.updated),
+    lastModified: new Date(publicUpdated(t)),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

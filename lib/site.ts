@@ -71,7 +71,7 @@ export const ALL_TOOLS: Tool[] = [
     category: "pay",
     blurb: "Estimate net pay after federal, state, Social Security and Medicare taxes — for all 50 states.",
     icon: "wallet",
-    updated: "2026-10-31",
+    updated: "2026-12-30",
     related: ["salary-to-hourly-calculator", "compound-interest-calculator", "debt-payoff-calculator"],
     example: { input: "$75,000 salary in California", output: "$2,086 per paycheck" },
     keywords: "take home net pay salary tax wage income w2 state",
@@ -84,7 +84,7 @@ export const ALL_TOOLS: Tool[] = [
     category: "pay",
     blurb: "Convert an annual salary to hourly, weekly and monthly pay — or an hourly wage to a yearly salary.",
     icon: "clock",
-    updated: "2026-11-05",
+    updated: "2026-12-30",
     related: ["paycheck-calculator", "percentage-calculator", "compound-interest-calculator"],
     example: { input: "$65,000 a year, 40 hrs/week", output: "$31.25 an hour" },
     keywords: "hourly wage salary convert per hour annual yearly",
@@ -136,7 +136,7 @@ export const ALL_TOOLS: Tool[] = [
     category: "borrow",
     blurb: "Monthly car payment with trade-in, sales tax and fees — and how loan length changes the total cost.",
     icon: "car",
-    updated: "2026-11-08",
+    updated: "2026-12-30",
     related: ["mortgage-payoff-calculator", "debt-payoff-calculator", "paycheck-calculator"],
     example: { input: "$35k car, $8k trade-in, 60 months", output: "$564 a month" },
     keywords: "car vehicle truck trade in payment finance lease",
@@ -175,7 +175,7 @@ export const ALL_TOOLS: Tool[] = [
     category: "everyday",
     blurb: "Work out the tip and split the bill between friends, with optional rounding.",
     icon: "receipt",
-    updated: "2026-10-25",
+    updated: "2026-12-30",
     related: ["percentage-calculator", "salary-to-hourly-calculator", "age-calculator"],
     example: { input: "$86.40 bill, 20% tip, 3 people", output: "$34.56 each" },
     keywords: "restaurant bill split gratuity",
@@ -188,7 +188,7 @@ export const ALL_TOOLS: Tool[] = [
     category: "everyday",
     blurb: "Your exact age in years, months and days, plus a countdown to your next birthday.",
     icon: "cake",
-    updated: "2026-10-25",
+    updated: "2026-12-30",
     related: ["percentage-calculator", "tip-calculator", "compound-interest-calculator"],
     example: { input: "Born June 15, 1995", output: "Exact age + birthday countdown" },
     keywords: "birthday birth date how old days",
@@ -410,6 +410,11 @@ export const CATEGORY_LABELS: Record<ToolCategory, string> = {
 // ============================================================================
 export const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const SHOW_ALL = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_PREVIEW_ALL === "1";
+
+// Draft edits may predate the first public version.
+export function publicUpdated(tool: Tool): string {
+  return tool.added > tool.updated ? tool.added : tool.updated;
+}
 
 export function isReleased(tool: Tool): boolean {
   return SHOW_ALL || tool.added <= BUILD_DATE;

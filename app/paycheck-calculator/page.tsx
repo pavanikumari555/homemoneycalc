@@ -1,3 +1,4 @@
+import ToolLink from "@/components/ToolLink";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
@@ -277,10 +278,19 @@ export default function Page() {
         yourself.
       </p>
 
+      <h2>How much of a $1,000 bonus will I keep?</h2>
+      <p>
+        If payroll uses 22% federal withholding on a separate bonus, subtract $220 for federal income tax,
+        $62 for Social Security and $14.50 for Medicare. That leaves <strong>$703.50</strong> before state
+        and local taxes or benefit deductions, assuming you are below the Social Security wage cap and
+        additional Medicare withholding threshold. Compare withholding methods in the{" "}
+        <ToolLink slug="bonus-tax-calculator">bonus tax calculator</ToolLink>.
+      </p>
+
       <h2>Ways to keep more of your paycheck</h2>
       <ul>
         <li>Raise your traditional 401(k) contribution — at least enough to get any employer match.</li>
-        <li>Use an HSA if you have a high-deductible health plan; contributions skip federal income tax and FICA through payroll.</li>
+        <li>If you qualify, check your <ToolLink slug="hsa-calculator">HSA contribution limit</ToolLink>. Contributions through a Section 125 payroll plan generally reduce federal income and FICA taxes.</li>
         <li>Check your W-4 so you aren&apos;t over-withholding and waiting for a big refund.</li>
         <li>
           Converting an hourly offer? Try the <Link href="/salary-to-hourly-calculator/">salary to hourly calculator</Link>.

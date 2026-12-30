@@ -1,3 +1,4 @@
+import ToolLink from "@/components/ToolLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
@@ -178,6 +179,15 @@ export default function Page() {
         handle age systems used in some other cultures (for example, counting a newborn as one year old). Government programs can
         also apply their own rules — the Social Security Administration, for instance, treats you as reaching an age on the day
         before your birthday — so confirm the exact date with the agency for any benefit or legal deadline.
+      </p>
+
+      <h2>Turning 65 this year?</h2>
+      <p>
+        For federal taxes, the IRS considers you 65 on the day before your birthday. A January 1 birthday
+        can therefore count in the previous tax year. Check the income limits with the{" "}
+        <ToolLink slug="senior-deduction-calculator">senior deduction calculator</ToolLink>.
+        Already receiving benefits? The <ToolLink slug="social-security-cola-calculator">Social Security COLA calculator</ToolLink>{" "}
+        estimates how the annual adjustment changes your monthly benefit.
       </p>
 
       <h2>Related calculators</h2>

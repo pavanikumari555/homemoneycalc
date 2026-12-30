@@ -1,3 +1,4 @@
+import ToolLink from "@/components/ToolLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
@@ -193,6 +194,14 @@ export default function Page() {
         The calculator divides the bill equally. If one person ordered a steak and another a salad, an even split may feel unfair —
         work out each person&apos;s items separately, then apply the same tip percentage to each subtotal. It also doesn&apos;t
         handle a service charge already on the bill or sales tax rules; enter the exact amount you want to tip on.
+      </p>
+
+      <h2>Receiving tips at work?</h2>
+      <p>
+        A voluntary tip and a mandatory service charge can look similar on a receipt. Only the voluntary
+        amount can qualify for the federal tip deduction. The{" "}
+        <ToolLink slug="no-tax-on-tips-calculator">qualified tips deduction calculator</ToolLink>{" "}
+        estimates income tax savings. Social Security and Medicare taxes generally still apply.
       </p>
 
       <h2>Related calculators</h2>

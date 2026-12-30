@@ -1,3 +1,4 @@
+import ToolLink from "@/components/ToolLink";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
@@ -177,6 +178,14 @@ export default function Page() {
         same way it does on a mortgage. Before you prepay, read the contract for a prepayment penalty and ask the lender to apply
         the extra to principal rather than to your next payment. Because interest is front-loaded, extra payments in the first
         year or two save the most; near the end of the loan, most of each payment is already principal.
+      </p>
+
+      <h2>Does a tax deduction lower the car payment?</h2>
+      <p>
+        Your lender still collects the full payment. If your vehicle and loan qualify, a deduction can reduce
+        taxable income. For example, $1,000 of deductible interest at a 22% marginal rate could save $220
+        in federal income tax. Use the <ToolLink slug="car-loan-interest-deduction-calculator">car loan interest deduction calculator</ToolLink>{" "}
+        to check the vehicle requirements and income phaseout.
       </p>
 
       <h2>Common mistakes</h2>
