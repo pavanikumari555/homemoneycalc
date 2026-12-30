@@ -393,3 +393,23 @@ test("public calculator dates start at release and retain later edits", () => {
   assert.equal(publicUpdated(tool), "2026-11-16");
   assert.equal(publicUpdated({ ...tool, updated: "2026-12-01" }), "2026-12-01");
 });
+
+test("state CSV includes all 204 single-filer estimates and ties in the summaries", () => {
+  const { studyCsv, SALARIES, comparisons } = require("../lib/state-study.ts");
+  const [header, ...lines] = studyCsv().trim().split("\r\n");
+  assert.equal(lines.length, 51);
+  assert.equal(new Set(lines.map(line => line.split(",")[0])).size, 51);
+  assert.deepEqual(SALARIES, [50000, 75000, 100000, 150000]);
+  assert.ok(header.endsWith("net_usd_2026_single_gross_150000"));
+  for (const line of lines) {
+    const [stateCode, name, year, ...nets] = line.split(",");
+    assert.ok(name);
+    assert.match(year, /^20\d\d$/);
+    assert.deepEqual(nets, SALARIES.map(grossAnnual => calcPaycheck({
+      stateCode, grossAnnual, payPeriodsPerYear: 26, status: "single",
+      retirementPercent: 0, otherPretaxAnnual: 0,
+    }).net.toFixed(2)));
+  }
+  assert.match(comparisons[1].highest, /Florida/);
+  assert.match(comparisons[1].highest, /Nevada/);
+});

@@ -192,20 +192,20 @@ export default function Page() {
 
         <div className="my-4 not-prose">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
-            Calculate by benchmark salary:
+            Compare take-home pay by salary:
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/take-home-pay-by-state/?sal=50000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              💼 $50,000 / yr (Median Single)
+            <Link href="/take-home-pay-by-state/#salary-50000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
+              💼 $50,000 / yr
             </Link>
-            <Link href="/take-home-pay-by-state/?sal=75000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              💵 $75,000 / yr (US Average)
+            <Link href="/take-home-pay-by-state/#salary-75000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
+              💵 $75,000 / yr
             </Link>
-            <Link href="/take-home-pay-by-state/?sal=100000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              🎯 $100,000 / yr (Six-Figure Benchmark)
+            <Link href="/take-home-pay-by-state/#salary-100000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
+              🎯 $100,000 / yr
             </Link>
-            <Link href="/take-home-pay-by-state/?sal=150000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              🚀 $150,000 / yr (Upper Bracket)
+            <Link href="/take-home-pay-by-state/#salary-150000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
+              🚀 $150,000 / yr
             </Link>
           </div>
         </div>

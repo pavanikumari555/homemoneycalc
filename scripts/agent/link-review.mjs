@@ -58,7 +58,13 @@ export function buildLinkReview(csv, date) {
       items.push({ organization: row.organization, researchUrl: research.href, resourceUrl: resource.href,
         checkedOn: row.checked_on, stage: blockers.length ? "research-needed" : "owner-review", blockers,
         nextStep: row.next_step || "Current policy aur audience fit verify karein.",
-        draft: `Hello ${row.organization} team,\n\nI help maintain HomeMoney Calc. We have free browser-based teaching scenarios with formulas, worked examples and limitations:\n${resource.href}\n\nDo you accept suggestions for independent financial-education resources? If so, could you point me to your current eligibility/reference requirements, relevant review channel and any submission fee? I would like to check suitability before proposing a resource.\n\nThank you,\n[Your name]\nHomeMoney Calc`,
+        policy: row.eligibility_or_policy,
+        channel: row.contact_channel_verified,
+        draft: row.contact_channel_verified === "github-pr"
+          ? `Add HomeMoney Calc to Calculators\n\nI help maintain HomeMoney Calc. This comparison shows estimated take-home pay across all 50 states and DC at four salary levels for a single filer. It documents tax table years and local tax limitations. No account is required.\n\n1. [HomeMoney Calc](${resource.href}) - Compare estimated annual take-home pay by US state for salaries from $50,000 to $150,000.`
+          : row.contact_channel_verified === "show-hn"
+          ? `Show HN: Compare take-home pay across all 50 states and DC\n${resource.href}\n\nI worked on HomeMoney Calc. The same salary can produce different checks even in states without wage income tax. We used one payroll model for 204 estimates and included the tax table years in a CSV. Which local payroll assumptions would you change?`
+          : `Hello ${row.organization} team,\n\nI help maintain HomeMoney Calc. We have free browser-based teaching scenarios with formulas, worked examples and limitations:\n${resource.href}\n\nDo you accept suggestions for independent financial-education resources? If so, could you point me to your current eligibility/reference requirements, relevant review channel and any submission fee? I would like to check suitability before proposing a resource.\n\nThank you,\n[Your name]\nHomeMoney Calc`,
       });
       if (items.length === base.reviewCap) break;
     }

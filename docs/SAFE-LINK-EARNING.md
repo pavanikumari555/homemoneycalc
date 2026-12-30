@@ -47,3 +47,44 @@ Tracker: [link-outreach-tracker.csv](../data/link-outreach-tracker.csv). Nothing
 - [IRS August 2026 overtime FAQs](https://www.irs.gov/pub/taxpros/fs-2026-13.pdf), [2025 brackets](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf), [2026 tables and amended 2025 deductions](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)
 
 Known limits: no US keyword-volume subscription, competitor traffic estimates, manual-action inspection, publisher approval or authenticated live admin operation was verified. No automated backlinks, outreach messages, paid service or AdSense activation was performed.
+
+## 30 December 2026 research and release checklist
+
+Run `node scripts/agent/research-links.mjs` to read the public Markdown from
+[Backlink Skills](https://github.com/flaqai/backlink_skills/blob/HEAD/Free-backlink-list.md)
+and [Awesome Submitlist](https://github.com/alvinunreal/awesome-submitlist).
+For an offline repeat, pass the two Markdown files in that order. The script reads
+links without executing third-party code, visiting destinations or submitting forms.
+It groups by host, preserving individual Reddit community paths, and checks the tracker.
+
+The local snapshot yielded 743 and 2,019 parseable entries, or 2,551 distinct keys.
+The second project's advertised catalog count exceeds the links parsed from its README.
+The narrow matching rules found six candidates. Show HN is in the tracker. Hold DEV
+for a technical article and Product Hunt for a product launch. Skip the EU and India
+communities for this US study. Use r/personalfinance only for audience research.
+These counts do not measure editorial approval, search authority or referral traffic.
+
+1. After deployment, verify that [the comparison](https://homemoneycalc.com/take-home-pay-by-state/#salary-75000)
+   opens at the correct section and the CSV download returns 51 rows plus a header.
+2. Review [Personal Finance Awesome](https://github.com/ashishb/personal-finance-awesome#calculators)
+   and [pending submissions](https://github.com/ashishb/personal-finance-awesome/pulls?q=is%3Apr+homemoneycalc)
+   for duplicates. Similar listings were merged in [PR 203](https://github.com/ashishb/personal-finance-awesome/pull/203)
+   and [PR 129](https://github.com/ashishb/personal-finance-awesome/pull/129).
+   Use one entry and disclose affiliation in the PR body. The admin panel contains the draft.
+3. For [Jump$tart](https://jumpstartclearinghouse.org/static/src/assets/criteria.pdf),
+   confirm provider eligibility, references and costs before proposing the classroom examples.
+   For [Show HN](https://news.ycombinator.com/showhn.html), the maker should participate
+   and explain the model. Only proceed with approval for that specific destination and text.
+4. Record real submission dates and responses in the tracker. Only record a published
+   reference after checking the public page. Keep personal correspondence out of this
+   public repository. Compare referral sessions and Search Console clicks for the study
+   over equal 28-day periods after release. Record missing data as unknown.
+
+### Data note for an editor
+
+At $75,000 gross pay, seven states tie at an estimated $61,592.50 take-home pay
+in the 2026 model. Oregon comes in at $55,341.63. The difference is $6,250.87 a
+year, or about $521 a month. This comparison assumes a single filer taking the
+standard deduction, no pre-tax contributions and 26 pay periods. Most local taxes
+and differences in living costs are excluded. The CSV includes all four salaries
+and the state table years. Recheck the numbers if the payroll model changes.

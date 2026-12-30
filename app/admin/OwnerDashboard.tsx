@@ -180,7 +180,7 @@ export default function OwnerDashboard(p:Props) {
           {view==="share"&&<>
             <Panel title="Share karne ke drafts (aap khud post karein)"><ShareDrafts ideas={report?.ideas}/></Panel>
             <Panel title="Community answers"><CommunityAnswers siteUrl={p.siteUrl} tools={p.tools.filter((tool) => tool.date <= p.today)} /></Panel>
-            <LinkReviewPanel plan={report?.linkReview ?? p.linkReview} repo={p.repo}/>
+            <LinkReviewPanel plan={report?.linkReview?.date > p.linkReview.date ? report.linkReview : p.linkReview} repo={p.repo}/>
           </>}
 
           {view==="earning"&&<>

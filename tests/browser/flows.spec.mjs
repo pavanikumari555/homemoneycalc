@@ -88,8 +88,10 @@ test("private growth review shows at most two research cards and read-only draft
   await page.goto("/admin/");await page.getByRole("button",{name:"Share & Promotion",exact:true}).click();
   await page.getByText("Safe growth: resource review (2/2)",{exact:true}).click();
   await expect(page.getByRole("heading",{name:"Jumpstart Clearinghouse",exact:true})).toBeVisible();
-  await expect(page.getByRole("heading",{name:"University of Minnesota Extension",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Personal Finance Awesome",exact:true})).toBeVisible();
   await expect(page.getByRole("heading",{name:"FDIC Money Smart",exact:true})).toHaveCount(0);
+  await page.getByText("GitHub PR draft",{exact:true}).click();
+  await expect(page.getByRole("textbox",{name:"Personal Finance Awesome inquiry draft"})).toHaveValue(/I help maintain HomeMoney Calc/);
   await page.getByText("Inquiry draft review karein",{exact:true}).first().click();
   const draft=page.getByRole("textbox",{name:"Jumpstart Clearinghouse inquiry draft"});
   await expect(draft).toHaveAttribute("readonly","");
@@ -309,4 +311,16 @@ test("storage-disabled visitors can still use calculator controls",async({page})
   await page.getByRole("button",{name:"Switch to dark mode",exact:true}).click();
   await expect(page.getByRole("button",{name:"Switch to light mode",exact:true})).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("paycheck benchmark links reach the matching comparison and dataset", async ({page, request}) => {
+  test.skip(admin);
+  await page.goto("/paycheck-calculator/");
+  await page.locator('a[href="/take-home-pay-by-state/#salary-75000"]').click();
+  await expect(page.locator("#salary-75000 h3")).toHaveText("$75,000 salary after taxes");
+  await expect(page.locator("#salary-75000")).toBeInViewport();
+  const href = await page.locator("a[download]").first().getAttribute("href");
+  const csv = await request.get(href);
+  expect(csv.status()).toBe(200);
+  expect((await csv.text()).trim().split("\n")).toHaveLength(52);
 });
