@@ -202,6 +202,37 @@ export interface MortgageResult {
   interestSaved: number;
 }
 
+/** Smallest extra monthly payment in cents meeting a target with the same
+ * month-12 annual payments and month-zero lump sum as the full schedule. */
+export function mortgageGoalExtra(input: MortgageInput, targetYears: number): number | null {
+  if (!Number.isInteger(targetYears) || targetYears < 1 || targetYears > 50 ||
+      !Number.isFinite(input.principal) || input.principal <= 0 || input.principal > 100_000_000 ||
+      !Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0 || input.annualRatePercent > 30 ||
+      !Number.isFinite(input.yearsLeft) || input.yearsLeft < 1 / 12 || input.yearsLeft > 50 ||
+      !Number.isFinite(input.extraYearly) || input.extraYearly < 0 || input.extraYearly > 10_000_000 ||
+      !Number.isFinite(input.oneTime) || input.oneTime < 0) return null;
+  if (targetYears >= input.yearsLeft) return 0;
+  const months = targetYears * 12;
+  const payment = amortizedPayment(input.principal, input.annualRatePercent, input.yearsLeft * 12);
+  const rate = input.annualRatePercent / 1200;
+  function meetsGoal(cents: number) {
+    let balance = input.principal - input.oneTime;
+    for (let month = 1; month <= months && balance > 0.005; month++) {
+      balance += balance * rate - (payment + cents / 100 + (month % 12 === 0 ? input.extraYearly : 0));
+    }
+    return balance <= 0.005;
+  }
+  if (meetsGoal(0)) return 0;
+  let low = 0, high = 100_000_000; // $1M monthly extra limit in calcMortgage
+  if (!meetsGoal(high)) return null;
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (meetsGoal(middle)) high = middle;
+    else low = middle;
+  }
+  return high / 100;
+}
+
 export function calcMortgage(input: MortgageInput): MortgageResult {
   const principal = clamp(input.principal, 0, 100_000_000);
   const rate = clamp(input.annualRatePercent, 0, 30);
@@ -491,6 +522,13 @@ export function calcAutoLoan(input: AutoLoanInput): AutoLoanResult {
 // 5. PERCENTAGE CALCULATOR
 // ============================================================================
 
+/** Recover the price before a discount. At 100% off the original is unknowable. */
+export function beforeDiscount(sale: number, discount: number): number | null {
+  if (!Number.isFinite(sale) || sale < 0 || !Number.isFinite(discount) || discount < 0 || discount >= 100) return null;
+  const price = sale * 100 / (100 - discount);
+  return Number.isFinite(price) ? price : null;
+}
+
 /** What is p% of n?  e.g. 20% of 150 = 30 */
 export function percentOf(p: number, n: number): number {
   return (p / 100) * n;
@@ -628,6 +666,10 @@ export interface TipInput {
 }
 
 export interface TipResult {
+  bill: number;
+  lowerShare: number;
+  higherShare: number;
+  higherCount: number;
   tip: number;
   total: number;
   perPerson: number;
@@ -635,16 +677,20 @@ export interface TipResult {
 }
 
 export function calcTip(input: TipInput): TipResult {
-  const bill = clamp(input.bill, 0, 10_000_000);
+  const billCents = Math.round((clamp(input.bill, 0, 10_000_000) + Number.EPSILON) * 100);
   const pct = clamp(input.tipPercent, 0, 100);
   const people = clamp(Math.round(input.people), 1, 100);
-  let tip = bill * (pct / 100);
-  let perPerson = (bill + tip) / people;
-  if (input.roundUp) {
-    perPerson = Math.ceil(perPerson - 1e-9);
-    tip = perPerson * people - bill;
-  }
-  return { tip, total: bill + tip, perPerson, tipPerPerson: tip / people };
+  const rawTip = billCents * pct / 100;
+  const subtotal = billCents + Math.round(rawTip + Number.EPSILON * rawTip);
+  const cents = input.roundUp ? Math.ceil(subtotal / (100 * people)) * 100 * people : subtotal;
+  const tip = (cents - billCents) / 100;
+  const lower = Math.floor(cents / people);
+  const higherCount = cents % people;
+  return {
+    bill: billCents / 100, tip, total: cents / 100,
+    perPerson: cents / (100 * people), tipPerPerson: tip / people,
+    lowerShare: lower / 100, higherShare: (lower + (higherCount ? 1 : 0)) / 100, higherCount,
+  };
 }
 
 // ============================================================================

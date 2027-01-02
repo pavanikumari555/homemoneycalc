@@ -79,10 +79,34 @@ export default function Page() {
       h1="Compound Interest Calculator"
       answer={ANSWER}
       intro="Watch your money grow with compound interest and monthly deposits — in dollars, pounds, euros, rupees and more."
-      calculator={<CompoundCalculator />}
+      calculator={<div id="savings" className="scroll-mt-24"><CompoundCalculator /></div>}
       faqs={faqs}
       sources={SOURCES}
     >
+      <h2>How much could $100 a month grow to?</h2>
+      <p>
+        Start at zero and deposit $100 at the end of every month. These examples assume a constant
+        7% annual rate compounded monthly, before fees, inflation and taxes. Actual returns can vary.
+        Choose a time period to edit the example.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="tabular-nums">
+          <caption>Monthly deposits of $100 at a hypothetical 7% annual rate</caption>
+          <thead><tr><th scope="col">Years</th><th scope="col">Deposits</th><th scope="col">Growth</th><th scope="col">Balance</th></tr></thead>
+          <tbody>
+            {[5, 10, 20, 30, 40].map(years => {
+              const result = calcCompoundInterest({ ...BASE, years, principal: 0, monthlyContribution: 100 });
+              return (
+                <tr key={years}>
+                  <th scope="row"><a href={`/${SLUG}/?cur=USD&p=0&m=100&r=7&y=${years}&c=12&g=0#savings`}>{years} years</a></th>
+                  <td>{usd0(result.totalContributions)}</td><td>{usd0(result.totalInterest)}</td><td>{usd0(result.futureValue)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
       <h2>How compound interest works</h2>
       <p>
         With simple interest, you earn a fixed amount on your original deposit and nothing

@@ -9,9 +9,9 @@ import { percentOf, percentChange, whatPercent, usd, num } from "@/lib/calc";
 const SLUG = "percentage-calculator";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Percentage Calculator: What Percent Is X of Y?",
+  title: "Percentage Calculator: Change, Discounts & Reverse %",
   description:
-    "Find what percent X is of Y, X% of a number, percent change, increase or decrease. Free, no sign-up, with the formula and working shown for every answer.",
+    "Calculate a percentage, find what percent one number is of another, compare a change or recover the original price before a discount. See each formula.",
   path: `/${SLUG}/`,
   keywords: [
     "percentage calculator",
@@ -55,7 +55,7 @@ const faqs: FaqItem[] = [
   },
 ];
 
-const ANSWER = "To find X% of a number, multiply the number by X and divide by 100: 20% of 150 is 150 × 20 ÷ 100 = 30. Percentage change is (new − old) ÷ old × 100.";
+const ANSWER = "To find X% of a number, multiply the number by X and divide by 100: 20% of 150 is 150 × 20 ÷ 100 = 30. Percentage change is (new − old) ÷ |old| × 100.";
 
 // Worked numbers — computed with the same helpers the calculator uses
 const TAX = percentOf(8.25, 240); // 19.80
@@ -70,7 +70,7 @@ export default function Page() {
       h1="Percentage Calculator"
       answer={ANSWER}
       intro="Every common percentage question in one place, with the working shown so you can check it."
-      calculator={<PercentageCalculator />}
+      calculator={<div id="percentages" className="scroll-mt-24"><PercentageCalculator /></div>}
       faqs={faqs}
       finance={false}
     >
@@ -106,6 +106,13 @@ export default function Page() {
         To decrease 110 by 6%, multiply by 0.94: 110 × 0.94 = 103.4.
       </p>
 
+      <h2>How do I find the original price after a discount?</h2>
+      <p>
+        If you paid $80 after 20% off, you paid 80% of the original price. Divide $80 by 0.80 to get <strong>$100</strong>.
+        Adding 20% back to $80 gives $96 because the increase uses the smaller sale price.
+        At 100% off, any original price becomes zero, so the sale price alone cannot tell you the original.
+      </p>
+
       <h2>The formulas at a glance</h2>
       <ul>
         <li>
@@ -115,7 +122,7 @@ export default function Page() {
           <strong>A is what % of B:</strong> <code>A ÷ B × 100</code>
         </li>
         <li>
-          <strong>Percent change:</strong> <code>(new − old) ÷ old × 100</code>
+          <strong>Percent change:</strong> <code>(new − old) ÷ |old| × 100</code>
         </li>
         <li>
           <strong>Increase Y by X%:</strong> <code>Y × (1 + X ÷ 100)</code>

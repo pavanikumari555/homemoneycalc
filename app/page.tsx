@@ -260,12 +260,13 @@ export default function HomePage() {
 
         {/* SEO content - real, useful text (not thin) */}
         <section className="prose-content mt-20">
-          <h2>Calculators that explain the answer</h2>
-          <p>
-            Most calculators give you one number and leave you to work out what it means. HomeMoney Calc shows the whole picture: when
-            you&apos;ll be debt-free, how much interest an extra payment saves, where every dollar of your paycheck goes. Results update
-            as you type, and you can drag a slider to try &ldquo;what if I paid $100 more?&rdquo; in a second.
-          </p>
+          <h2>Try a real example</h2>
+          <ul>
+            <li><Link href="/mortgage-payoff-calculator/">How much extra would pay off a 30-year mortgage in 15 years?</Link> Compare a target date with a fixed monthly payment.</li>
+            <li><a href="/compound-interest-calculator/?cur=USD&amp;p=0&amp;m=100&amp;r=7&amp;y=20&amp;c=12&amp;g=0#savings">What could $100 a month grow to in 20 years?</a> See deposits and investment growth separately.</li>
+            <li><a href="/tip-calculator/?b=50&amp;t=18&amp;p=3&amp;r=0">How do three people split a $50 bill with an 18% tip?</a> See who pays the extra cent.</li>
+            <li><Link href="/percentage-calculator/#percentages">What was the original price before 20% off?</Link> Work backward from the sale price.</li>
+          </ul>
           <p>
             Every tool runs entirely in your browser, and saved plans stay on this device. Inputs also appear in the page address
             for share links, so they may appear in hosting logs, as explained in our <Link href="/privacy-policy/">privacy policy</Link>. If you come back later on

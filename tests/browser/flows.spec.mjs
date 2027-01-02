@@ -334,3 +334,26 @@ test("paycheck benchmark links reach the matching comparison and dataset", async
   expect(csv.status()).toBe(200);
   expect((await csv.text()).trim().split("\n")).toHaveLength(52);
 });
+
+test("payoff goals, exact bill splits, reverse discounts and savings examples work", async ({page}) => {
+  test.skip(admin);
+  await page.goto("/mortgage-payoff-calculator/");
+  await page.waitForLoadState("networkidle");
+  const goal = page.getByRole("button", {name:/Within 15 years/});
+  const extra = (await goal.innerText()).split("$")[1].split("/")[0].replace(/,/g, "");
+  await goal.click();
+  await expect(page.getByRole("spinbutton",{name:"Extra every month"})).toHaveValue(extra);
+  await page.goto("/");
+  await page.getByRole("link",{name:/How do three people split/}).click();
+  await expect(page.getByText("2 × $19.67 + 1 × $19.66 = $59.00")).toBeVisible();
+  await page.goto("/percentage-calculator/");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Sale price",{exact:true}).fill("40");
+  await expect(page.getByText("40 ÷ (1 − 20/100) = 50")).toBeVisible();
+  await page.getByLabel("Percent off",{exact:true}).fill("100");
+  await expect(page.getByText(/Use a nonnegative price/)).toBeVisible();
+  await page.goto("/compound-interest-calculator/");
+  await page.getByRole("link",{name:"30 years",exact:true}).click();
+  await expect(page.getByRole("spinbutton",{name:"Monthly deposit"})).toHaveValue("100");
+  await expect(page.getByRole("spinbutton",{name:"Years",exact:true})).toHaveValue("30");
+});

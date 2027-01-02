@@ -15,20 +15,23 @@ const ALLOWED = { r: ["0", "1"] };
 export default function TipCalculator() {
   const state = useToolState("tip-calculator", DEFAULTS, ALLOWED);
   const v = state.values;
-  const people = Math.max(1, Math.round(n(v.p, 1)));
+  const people = Math.min(100, Math.max(1, Math.round(n(v.p, 1))));
 
   const res = useMemo(
     () => calcTip({ bill: n(v.b), tipPercent: n(v.t), people, roundUp: v.r === "1" }),
     [v, people]
   );
 
+  const split = res.higherCount > 0;
+  const label = split ? "Per person" : people > 1 ? "Each person pays" : "Total to pay";
+  const amount = split ? usd(res.lowerShare) + "–" + usd(res.higherShare) : usd(res.perPerson);
   return (
     <CalcShell
-      summary={{ label: people > 1 ? "Each person pays" : "Total to pay", value: usd(people > 1 ? res.perPerson : res.total) }}
+      summary={{ label, value: amount }}
       top={<WelcomeBack state={state} />}
       inputs={
         <>
-          <NumberField label="Bill amount" prefix="$" value={v.b} onChange={(x) => state.set("b", x)} />
+          <NumberField label="Bill amount" min={0} max={10000000} prefix="$" value={v.b} onChange={(x) => state.set("b", x)} />
           <div>
             <PanelTitle>Tip</PanelTitle>
             <div className="mt-2 grid grid-cols-3 gap-2">
@@ -46,7 +49,7 @@ export default function TipCalculator() {
               ))}
             </div>
           </div>
-          <NumberField label="Custom tip" suffix="%" value={v.t} onChange={(x) => state.set("t", x)} />
+          <NumberField label="Custom tip" min={0} max={100} suffix="%" value={v.t} onChange={(x) => state.set("t", x)} />
           <div>
             <span className="label-field">Split between</span>
             <div className="flex items-center gap-3">
@@ -66,24 +69,31 @@ export default function TipCalculator() {
       results={
         <>
           <ResultHero
-            eyebrow={people > 1 ? "Each person pays" : "Total to pay"}
+            eyebrow={split ? "Total to split" : label}
             sub={
               <>
-                Includes a <strong>{usd(res.tip)}</strong> tip ({n(v.b) > 0 ? ((res.tip / n(v.b)) * 100).toFixed(1) : "0"}% of the bill).
+                Includes a <strong>{usd(res.tip)}</strong> tip ({res.bill > 0 ? ((res.tip / res.bill) * 100).toFixed(1) : "0"}% of the bill).
               </>
             }
           >
-            {usd(people > 1 ? res.perPerson : res.total)}
+            {usd(split ? res.total : res.perPerson)}
           </ResultHero>
+          {split && (
+            <div className="rounded-xl border border-line bg-surface-2 p-4 text-sm text-ink" aria-live="polite">
+              <strong>Exact split</strong>
+              <p>{res.higherCount} × {usd(res.higherShare)} + {people - res.higherCount} × {usd(res.lowerShare)} = {usd(res.total)}</p>
+              <p className="text-muted">The shares differ by one cent so the total matches the check.</p>
+            </div>
+          )}
           <BreakdownTable
             rows={[
-              { label: "Bill", value: usd(n(v.b)) },
+              { label: "Bill", value: usd(res.bill) },
               { label: "Tip", value: usd(res.tip) },
               { label: "Total", value: usd(res.total), strong: true },
               ...(people > 1
                 ? [
-                    { label: "Tip per person", value: usd(res.tipPerPerson) },
-                    { label: "Total per person", value: usd(res.perPerson), strong: true },
+                    { label: "Average tip per person", value: usd(res.tipPerPerson) },
+                    { label: "Total per person", value: amount, strong: true },
                   ]
                 : []),
             ]}

@@ -413,3 +413,42 @@ test("state CSV includes all 204 single-filer estimates and ties in the summarie
   assert.match(comparisons[1].highest, /Florida/);
   assert.match(comparisons[1].highest, /Nevada/);
 });
+
+test("mortgage target chooses the minimum whole cents with the same loan schedule", () => {
+  const { mortgageGoalExtra } = require("../lib/calc.ts");
+  const loan = { principal: 300000, yearsLeft: 30, annualRatePercent: 6.5, oneTime: 0, extraMonthly: 200, extraYearly: 0 };
+  for (const years of [10, 15, 20]) {
+    for (const input of [loan, {...loan, annualRatePercent: 0}, {...loan, extraYearly: 3750, oneTime: 15000}]) {
+      const extra = mortgageGoalExtra(input, years);
+      assert.ok(extra !== null && extra >= 0);
+      assert.ok(calcMortgage({...input, extraMonthly: extra}).withExtra.months <= years * 12);
+      if (extra > 0) assert.ok(calcMortgage({...input, extraMonthly: extra - 0.01}).withExtra.months > years * 12);
+    }
+  }
+  assert.equal(mortgageGoalExtra({...loan, oneTime: 300000}, 15), 0);
+  assert.equal(mortgageGoalExtra({...loan, extraYearly: 100000}, 15), 0);
+  assert.equal(mortgageGoalExtra({...loan, principal: -1}, 15), null);
+  assert.equal(mortgageGoalExtra(loan, 0), null);
+});
+
+test("split checks allocate leftover cents without changing the tip", () => {
+  const {calcTip} = require("../lib/calc.ts");
+  const check = {bill: 50, tipPercent: 18, people: 3, roundUp: false};
+  const split = calcTip(check);
+  assert.deepEqual([split.total, split.lowerShare, split.higherShare, split.higherCount], [59, 19.66, 19.67, 2]);
+  assert.equal(calcTip({...check, roundUp: true}).tip, 10);
+  assert.equal(calcTip({...check, bill: 1.25, tipPercent: 10}).tip, 0.13);
+  for (let people = 1; people <= 100; people++) {
+    const r = calcTip({...check, bill: 86.4, people});
+    near(r.total, r.lowerShare * (people - r.higherCount) + r.higherShare * r.higherCount);
+    near(r.total, 101.95);
+  }
+});
+
+test("reverse discount rejects unrecoverable prices", () => {
+  const {beforeDiscount} = require("../lib/calc.ts");
+  assert.equal(beforeDiscount(80, 20), 100);
+  assert.equal(beforeDiscount(15, 0), 15);
+  assert.equal(beforeDiscount(0, 100), null);
+  assert.equal(beforeDiscount(-5, 20), null);
+});

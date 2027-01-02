@@ -4,20 +4,22 @@ import { buildMetadata } from "@/lib/seo";
 import { FaqItem } from "@/components/StructuredData";
 import ToolLayout from "@/components/ToolLayout";
 import MortgageCalculator from "./MortgageCalculator";
-import { calcMortgage, duration, usd, usd0 } from "@/lib/calc";
+import { calcMortgage, mortgageGoalExtra, duration, usd, usd0 } from "@/lib/calc";
 
 const SLUG = "mortgage-payoff-calculator";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Mortgage Payoff Calculator: Extra Payments & Savings",
+  title: "Mortgage Payoff Calculator with Extra Payments",
   description:
-    "See how extra payments change your mortgage payoff date and interest. Compare regular and extra payments with monthly and yearly schedules.",
+    "Find the extra monthly payment to pay off your mortgage in 10, 15 or 20 years. Compare interest savings, lump sums and payoff schedules.",
   path: `/${SLUG}/`,
   keywords: ["mortgage payoff calculator", "extra payment calculator", "pay off mortgage early", "mortgage payoff date", "lump sum mortgage payment"],
 });
 
 // Worked examples — calcMortgage se compute ($300k, 6.5%, 30 yr)
 const LOAN = { principal: 300_000, annualRatePercent: 6.5, yearsLeft: 30, extraMonthly: 0, extraYearly: 0, oneTime: 0 };
+const GOAL_EXTRA = mortgageGoalExtra(LOAN, 15)!;
+const GOAL = calcMortgage({ ...LOAN, extraMonthly: GOAL_EXTRA });
 const EXTRA_MONTHLY = 200;
 const EX = calcMortgage({ ...LOAN, extraMonthly: EXTRA_MONTHLY });
 const exampleInputs = new URLSearchParams({
@@ -79,6 +81,20 @@ export default function Page() {
         { label: "CFPB — When can I remove private mortgage insurance (PMI)?", url: "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/" },
       ]}
     >
+      <h2>How much extra should I pay to pay off my mortgage in 15 years?</h2>
+      <p>
+        With $300,000 remaining at 6.5% and 30 years left, add <strong>{usd(GOAL_EXTRA)} a month</strong> to
+        the regular {usd(GOAL.monthlyPayment)} principal and interest payment. That brings it to about
+        {" "}{usd(GOAL.monthlyPayment + GOAL_EXTRA)} per month and saves about {usd0(GOAL.interestSaved)} in interest.
+        This example keeps the same rate and excludes escrow and fees.
+      </p>
+      <p>
+        <a href={`/${SLUG}/?b=300000&r=6.5&y=30&x=${GOAL_EXTRA}&a=0&o=0#mortgage-calculator`}>Open the 15-year payoff example</a>.
+        For your loan, enter the balance, rate and remaining term, then choose a shorter target.
+        The calculator counts a lump sum today and yearly extras at the end of each 12 months.
+        Confirm that your servicer applies extra payments to principal.
+      </p>
+
       <h2>How paying off your mortgage early works</h2>
       <p>
         A mortgage is an amortized loan: each payment is split between interest (the cost of borrowing) and principal (what you

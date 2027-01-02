@@ -10,9 +10,9 @@ import { calcTip, usd } from "@/lib/calc";
 const SLUG = "tip-calculator";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Tip Calculator: How Much to Tip & Split the Bill",
+  title: "Tip Calculator: Split the Bill to the Cent",
   description:
-    "Enter the bill, tap 15%, 18%, 20% or any tip, and split it per person with optional rounding up. Free, no sign-up, plus a quick US tipping guide.",
+    "Calculate a 15%, 18%, 20% or custom tip. See the exact amount each person owes, including leftover cents, or round up for cash.",
   path: `/${SLUG}/`,
   keywords: ["tip calculator", "bill split calculator", "how much to tip", "20 percent tip", "split the check"],
 });
@@ -81,7 +81,7 @@ export default function Page() {
       </p>
       <p>
         In plain English: turn the percentage into a decimal (20% becomes 0.20), multiply it by the bill, and add the result back
-        on. Splitting comes last, so everyone pays the same share of both the food and the tip.
+        on. If a check does not divide evenly, some people pay one cent more. For example, a $50 bill with an 18% tip comes to $59. Split three ways, two people pay $19.67 and one pays $19.66.
       </p>
 
       <h2>Worked example: three friends, an $86.40 check</h2>
@@ -91,7 +91,7 @@ export default function Page() {
           <strong>20% tip:</strong> $86.40 × 0.20 = {usd(EX.tip)}. Total {usd(EX.total)}, so {usd(EX.perPerson)} each.
         </li>
         <li>
-          <strong>18% tip:</strong> $86.40 × 0.18 = {usd(EX18.tip)}. Total {usd(EX18.total)}, so {usd(EX18.perPerson)} each.
+          <strong>18% tip:</strong> $86.40 × 0.18 = {usd(EX18.tip)}. Total {usd(EX18.total)}, so one pays {usd(EX18.higherShare)} and two pay {usd(EX18.lowerShare)}.
         </li>
         <li>
           <strong>20% with “round up each share” on:</strong> {usd(EX.perPerson)} rounds up to {usd(EXR.perPerson)} each. The

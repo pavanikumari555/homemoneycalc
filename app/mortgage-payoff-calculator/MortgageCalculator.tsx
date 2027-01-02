@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { calcMortgage, usd, usd0, duration, monthsFromNow } from "@/lib/calc";
+import { calcMortgage, mortgageGoalExtra, usd, usd0, duration, monthsFromNow } from "@/lib/calc";
 import { useToolState, n } from "@/lib/useToolState";
 import { NumberField, SelectField } from "@/components/calc/Fields";
 import { ResultHero, Stat, Notice, CountUp } from "@/components/calc/Results";
@@ -18,18 +18,13 @@ export default function MortgageCalculator() {
   const [schedulePeriod, setSchedulePeriod] = useState("yearly");
   const [schedulePlan, setSchedulePlan] = useState("with-extra");
 
-  const res = useMemo(
-    () =>
-      calcMortgage({
-        principal: n(v.b),
-        annualRatePercent: n(v.r),
-        yearsLeft: n(v.y, 30),
-        extraMonthly: n(v.x),
-        extraYearly: n(v.a),
-        oneTime: n(v.o),
-      }),
-    [v]
-  );
+  const loan = useMemo(() => ({
+    principal: n(v.b), annualRatePercent: n(v.r), yearsLeft: n(v.y, 30),
+    extraMonthly: n(v.x), extraYearly: n(v.a), oneTime: n(v.o),
+  }), [v]);
+  const res = useMemo(() => calcMortgage(loan), [loan]);
+  const goals = [10, 15, 20].filter(years => years < loan.yearsLeft)
+    .map(years => ({ years, extra: mortgageGoalExtra(loan, years) }));
 
   const hasExtra = n(v.x) + n(v.a) + n(v.o) > 0;
   const ok = Number.isFinite(res.withExtra.months);
@@ -70,6 +65,20 @@ export default function MortgageCalculator() {
             <NumberField label="Extra once a year" prefix="$" value={v.a} onChange={(x) => state.set("a", x)} hint="Bonus or tax refund" />
             <NumberField label="Lump sum today" prefix="$" value={v.o} onChange={(x) => state.set("o", x)} />
           </div>
+          {goals.length > 0 && v.b && v.r && v.y && (
+            <section className="rounded-xl border border-line bg-surface-2 p-3">
+              <h3 className="font-bold text-ink">Choose a payoff target</h3>
+              <p className="my-2 text-sm text-muted">Select a row to replace your monthly extra. Your lump sum and yearly payments stay in place.</p>
+              {goals.map(({ years, extra }) => (
+                <button key={years} type="button" disabled={extra === null}
+                  onClick={() => extra !== null && state.set("x", extra.toFixed(2))}
+                  className="flex min-h-11 w-full flex-wrap items-center justify-between gap-1 border-t border-line py-2 text-sm font-semibold text-ivy-700 hover:underline disabled:text-muted dark:text-ivy-300">
+                  <span>Within {years} years</span>
+                  <span>{extra === null ? "Check loan limits" : extra === 0 ? "No monthly extra" : "+" + usd(extra) + "/mo"}</span>
+                </button>
+              ))}
+            </section>
+          )}
         </>
       }
       results={
