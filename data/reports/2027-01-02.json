@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "generatedAt": "2027-01-02T04:41:01.657Z",
+  "generatedAt": "2027-01-02T09:34:20.730Z",
   "linkResearch": {
     "checkedOn": "2027-01-02",
     "listing": "not-found",
@@ -267,21 +267,21 @@
     "connected": true,
     "source": "cloudflare-web-analytics",
     "timezone": "Asia/Kolkata",
-    "checkedAt": "2027-01-02T04:37:37.901Z",
+    "checkedAt": "2027-01-02T09:30:58.184Z",
     "note": "Visits are estimated visits, not unique people. Browser blocking and sampling affect coverage; known bots excluded.",
     "status": "connected",
     "days": [
       {
         "date": "2026-12-26",
         "partial": false,
-        "pageviews": 2,
-        "visits": 2
+        "pageviews": 0,
+        "visits": 0
       },
       {
         "date": "2026-12-27",
         "partial": false,
-        "pageviews": 1,
-        "visits": 1
+        "pageviews": 0,
+        "visits": 0
       },
       {
         "date": "2026-12-28",
@@ -335,7 +335,7 @@
     "pages": [
       {
         "path": "/",
-        "pageviews": 5
+        "pageviews": 6
       },
       {
         "path": "/paycheck-calculator/",
@@ -353,7 +353,7 @@
     "sources": [
       {
         "host": "",
-        "visits": 8
+        "visits": 9
       }
     ]
   },
@@ -578,7 +578,7 @@
   "indexing": {
     "connected": true,
     "status": "connected",
-    "checkedAt": "2027-01-02T04:41:01.657Z",
+    "checkedAt": "2027-01-02T09:34:20.729Z",
     "total": 30,
     "indexed": 24,
     "notIndexed": 6,
@@ -885,7 +885,7 @@
         "url": "https://homemoneycalc.com/hsa-calculator/",
         "status": "not-indexed",
         "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
+        "coverage": "Discovered - currently not indexed",
         "lastCrawl": null,
         "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
         "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -896,7 +896,7 @@
         "url": "https://homemoneycalc.com/bonus-tax-calculator/",
         "status": "not-indexed",
         "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
+        "coverage": "Discovered - currently not indexed",
         "lastCrawl": null,
         "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
         "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
@@ -1040,8 +1040,8 @@
   ],
   "sourceLinks": {
     "checked": true,
-    "checkedAt": "2027-01-02T04:37:36.914Z",
-    "total": 163,
+    "checkedAt": "2026-12-28T10:13:44.593Z",
+    "total": 158,
     "timeouts": 0,
     "broken": []
   },
@@ -1334,20 +1334,20 @@
     {
       "page": "index.html",
       "status": "pass",
-      "jsGzipBytes": 201950,
-      "cssGzipBytes": 9520
+      "jsGzipBytes": 202302,
+      "cssGzipBytes": 9550
     },
     {
       "page": "paycheck-calculator/index.html",
       "status": "pass",
-      "jsGzipBytes": 219491,
-      "cssGzipBytes": 9520
+      "jsGzipBytes": 219843,
+      "cssGzipBytes": 9550
     },
     {
       "page": "debt-payoff-calculator/index.html",
       "status": "pass",
-      "jsGzipBytes": 210273,
-      "cssGzipBytes": 9520
+      "jsGzipBytes": 210625,
+      "cssGzipBytes": 9550
     }
   ],
   "health": {
@@ -1405,7 +1405,7 @@
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
-      "ray": "a7371221ff88f38b-SEA",
+      "ray": "a738bfec8e3fa1ca-MSP",
       "message": "Cloudflare blocked this monitoring request. Verify browser access and security events; an outage is not confirmed."
     },
     {
@@ -1413,7 +1413,7 @@
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
-      "ray": "a7371221e9d275ce-SEA",
+      "ray": "a738bfec9800e18a-MSP",
       "message": "Cloudflare blocked this monitoring request. Verify browser access and security events; an outage is not confirmed."
     },
     {
@@ -1421,7 +1421,7 @@
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
-      "ray": "a7371221ef21b126-SEA",
+      "ray": "a738bfec8f06fd0d-MSP",
       "message": "Cloudflare blocked this monitoring request. Verify browser access and security events; an outage is not confirmed."
     },
     {
@@ -1435,7 +1435,7 @@
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
-      "ray": "a7371221f8e82838-SEA",
+      "ray": "a738bfec9f32fd0d-MSP",
       "message": "Cloudflare blocked this monitoring request. Verify browser access and security events; an outage is not confirmed."
     },
     {
@@ -1443,83 +1443,83 @@
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
-      "ray": "a7371221fe29ffbf-SEA",
+      "ray": "a738bfec8a37fc89-MSP",
       "message": "Cloudflare blocked this monitoring request. Verify browser access and security events; an outage is not confirmed."
     },
     {
       "path": "http://homemoneycalc.com/",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.967Z",
+      "checkedAt": "2027-01-02T09:31:15.231Z",
       "http": 301,
       "status": "pass",
       "evidence": {
         "location": "https://homemoneycalc.com/",
         "robots": "",
         "cache": "",
-        "ray": "a7371221df2c5396-SEA"
+        "ray": "a738bfec6a2aace8-MSP"
       },
       "message": "Expected edge response verified; account settings not inspected."
     },
     {
       "path": "https://www.homemoneycalc.com/?edge-check=1",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.968Z",
+      "checkedAt": "2027-01-02T09:31:15.232Z",
       "http": 301,
       "status": "pass",
       "evidence": {
         "location": "https://homemoneycalc.com/?edge-check=1",
         "robots": "",
         "cache": "",
-        "ray": "a73712225e4b0da3-SEA"
+        "ray": "a738bfecf96f8605-MSP"
       },
       "message": "Expected edge response verified; account settings not inspected."
     },
     {
       "path": "https://homemoneycalc.pages.dev/",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.968Z",
+      "checkedAt": "2027-01-02T09:31:15.232Z",
       "http": 200,
       "status": "pass",
       "evidence": {
         "location": "",
         "robots": "noindex",
         "cache": "public, max-age=0, must-revalidate",
-        "ray": "a7371222283a849c-SEA"
+        "ray": "a738bfecb9869200-MSP"
       },
       "message": "Expected edge response verified; account settings not inspected."
     },
     {
       "path": "https://homemoneycalc-admin.pages.dev/admin/",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.969Z",
+      "checkedAt": "2027-01-02T09:31:15.233Z",
       "http": 401,
       "status": "pass",
       "evidence": {
         "location": "",
         "robots": "noindex, nofollow",
         "cache": "no-store",
-        "ray": "a73712225cfff8d1-SEA"
+        "ray": "a738bfed1ec4ad23-MSP"
       },
       "message": "Expected edge response verified; account settings not inspected."
     },
     {
       "path": "https://homemoneycalc-admin.pages.dev/admin/api/approvals",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.969Z",
+      "checkedAt": "2027-01-02T09:31:15.234Z",
       "http": 401,
       "status": "pass",
       "evidence": {
         "location": "",
         "robots": "noindex, nofollow",
         "cache": "no-store",
-        "ray": "a73712224d8d6e0b-SEA"
+        "ray": "a738bfed090ce18a-MSP"
       },
       "message": "Expected edge response verified; account settings not inspected."
     },
     {
       "path": "https://homemoneycalc.com/wp-login.php",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.970Z",
+      "checkedAt": "2027-01-02T09:31:15.234Z",
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
@@ -1527,14 +1527,14 @@
         "location": "",
         "robots": "",
         "cache": "",
-        "ray": "a73712224af8ad8d-SEA"
+        "ray": "a738bfed08e0926b-MSP"
       },
       "message": "Edge challenge/block: target protection could not be verified."
     },
     {
       "path": "https://homemoneycalc.com/.env",
       "category": "security",
-      "checkedAt": "2027-01-02T04:37:50.970Z",
+      "checkedAt": "2027-01-02T09:31:15.235Z",
       "http": 403,
       "status": "unknown",
       "blockedBy": "cloudflare",
@@ -1542,7 +1542,7 @@
         "location": "",
         "robots": "",
         "cache": "",
-        "ray": "a73712224eccff4c-SEA"
+        "ray": "a738bfed1932314d-MSP"
       },
       "message": "Edge challenge/block: target protection could not be verified."
     }
@@ -1754,7 +1754,7 @@
   ],
   "research": {
     "version": 1,
-    "generatedAt": "2027-01-02T04:41:02.208Z",
+    "generatedAt": "2027-01-02T09:34:21.420Z",
     "keywordVolumesVerified": false,
     "automatedSearchScraping": false,
     "observations": [
