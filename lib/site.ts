@@ -71,7 +71,7 @@ export const ALL_TOOLS: Tool[] = [
     category: "pay",
     blurb: "Estimate net pay after federal, state, Social Security and Medicare taxes — for all 50 states.",
     icon: "wallet",
-    updated: "2026-12-30",
+    updated: "2027-01-02",
     related: ["salary-to-hourly-calculator", "compound-interest-calculator", "debt-payoff-calculator"],
     example: { input: "$75,000 salary in California", output: "$2,086 per paycheck" },
     keywords: "take home net pay salary tax wage income w2 state",

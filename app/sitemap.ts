@@ -10,10 +10,17 @@ export const dynamic = "force-static";
 // Google ko galat signal deta hai, isliye real date use karte hain.
 const PAGES_UPDATED = "2026-10-25"; // home + info pages; change when you edit them
 
+const pageDates: Record<string, string> = {
+  "": "2027-01-02",
+  methodology: "2027-01-02",
+  "take-home-pay-by-state": studyUpdated,
+  "privacy-policy": "2026-11-14",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "calculators", "take-home-pay-by-state", "methodology", "editorial-policy", "about", "contact", "privacy-policy", "advertising-disclosure", "terms", "disclaimer"].map((p) => ({
     url: `${SITE.url}/${p ? p + "/" : ""}`,
-    lastModified: new Date(p === "take-home-pay-by-state" ? studyUpdated : p === "privacy-policy" ? "2026-11-14" : PAGES_UPDATED),
+    lastModified: new Date(pageDates[p] ?? PAGES_UPDATED),
     changeFrequency: (p === "" ? "weekly" : "monthly") as "weekly" | "monthly",
     priority: p === "" ? 1 : 0.5,
   }));
@@ -22,7 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // = latest published tool ki date (agar wo PAGES_UPDATED se nayi ho). Fake "aaj" kabhi nahi.
   const latestTool = TOOLS.reduce((d, t) => (t.added > d ? t.added : d), PAGES_UPDATED);
   for (const p of staticPages) {
-    if (p.url === `${SITE.url}/` || p.url === `${SITE.url}/calculators/`) p.lastModified = new Date(latestTool);
+    if ((p.url === `${SITE.url}/` || p.url === `${SITE.url}/calculators/`) && p.lastModified < new Date(latestTool)) {
+      p.lastModified = new Date(latestTool);
+    }
   }
 
   const toolPages = TOOLS.map((t) => ({

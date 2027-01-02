@@ -180,6 +180,14 @@ export default function OwnerDashboard(p:Props) {
           {view==="share"&&<>
             <Panel title="Share karne ke drafts (aap khud post karein)"><ShareDrafts ideas={report?.ideas}/></Panel>
             <Panel title="Community answers"><CommunityAnswers siteUrl={p.siteUrl} tools={p.tools.filter((tool) => tool.date <= p.today)} /></Panel>
+            {report?.linkResearch && <Panel title="Weekly backlink check">
+              <p>Last check · {report.linkResearch.checkedOn}</p>
+              <p>Personal Finance Awesome · {report.linkResearch.listing === "listed" ? "Listing mili" : report.linkResearch.listing === "not-found" ? "Listing nahi mili" : "Verify nahi hua"}</p>
+              {report.linkResearch.matches ? <details>
+                <summary className="cursor-pointer">Research candidates ({report.linkResearch.matches.length})</summary>
+                <ul className="list-disc pl-5 break-all">{report.linkResearch.matches.map((m: Json) => <li key={m.key}>{m.key} · {m.status}</li>)}</ul>
+              </details> : <p>Directory scan unavailable. Agli daily run mein retry hoga.</p>}
+            </Panel>}
             <LinkReviewPanel plan={report?.linkReview?.date > p.linkReview.date ? report.linkReview : p.linkReview} repo={p.repo}/>
           </>}
 

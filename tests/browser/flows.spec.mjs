@@ -83,9 +83,19 @@ test("mobile result shortcut respects reduced motion and transfers keyboard focu
 
 test("private growth review shows at most two research cards and read-only drafts",async({page})=>{
   test.skip(!admin);
-  await page.route("**/admin/api/report",r=>r.fulfill({status:503,json:{status:"setup-needed"}}));
+  // Keep this test independent of the live outreach queue as publishers respond.
+  const item = { checkedOn:"2027-01-02", blockers:[], stage:"owner-review", nextStep:"Check policy" };
+  const report = {
+    linkResearch:{checkedOn:"2027-01-02", listing:"not-found", matches:[]},
+    linkReview:{date:"2099-01-01",status:"available",items:[
+      {...item,organization:"Personal Finance Awesome",channel:"github-pr",draft:"I help maintain HomeMoney Calc."},
+      {...item,organization:"Jumpstart Clearinghouse",draft:"Do you accept suggestions?"}
+    ]}
+  };
+  await page.route("**/admin/api/report",r=>r.fulfill({json:{status:"connected",report}}));
   await page.route("**/admin/api/traffic",r=>r.fulfill({status:503,json:{status:"setup-needed",connected:false}}));
   await page.goto("/admin/");await page.getByRole("button",{name:"Share & Promotion",exact:true}).click();
+  await expect(page.getByText("Personal Finance Awesome · Listing nahi mili")).toBeVisible();
   await page.getByText("Safe growth: resource review (2/2)",{exact:true}).click();
   await expect(page.getByRole("heading",{name:"Jumpstart Clearinghouse",exact:true})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Personal Finance Awesome",exact:true})).toBeVisible();

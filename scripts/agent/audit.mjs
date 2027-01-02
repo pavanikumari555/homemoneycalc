@@ -82,14 +82,14 @@ export function auditSite(outDir = "out", siteUrl = "https://homemoneycalc.com")
     for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       try { JSON.parse(m[1]); } catch { add("error", "Invalid JSON-LD structured data"); }
     }
-    for (const m of html.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css|svg|png|ico|woff2?))(?:[?#][^"]*)?"/g)) {
+    for (const m of html.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css|csv|svg|png|ico|woff2?))(?:[?#][^"]*)?"/g)) {
       if (!localAsset(m[1])) add("error", `Missing local asset → ${m[1]}`);
     }
 
     // Broken internal links
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const href = m[1].endsWith("/") ? m[1] : `${m[1]}/`;
-      const isAsset = /\.(svg|png|ico|xml|txt|webmanifest|js|css|json)\/$/.test(href);
+      const isAsset = /\.(svg|png|ico|xml|txt|webmanifest|js|css|csv|json)\/$/.test(href);
       if (!isAsset && !routes.has(href) && !href.startsWith("/_next/")) add("error", `Broken internal link → ${m[1]}`);
     }
     // Images without alt text

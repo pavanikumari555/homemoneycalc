@@ -58,13 +58,15 @@ export default function Page() {
 
       <h2>Take-home pay</h2>
       <p>
-        We apply the 2026 federal income tax brackets and standard deduction published by the IRS to your income after pre-tax
+        The paycheck calculator supports 2026 and 2027 federal rules. State and local estimates use 2026 parameters.
+        The downloadable state comparison uses 2026 for both federal and state taxes.
+        We apply the IRS brackets and standard deduction for the chosen federal year to your income after pre-tax
         deductions, then add Social Security (6.2% up to the annual wage base), Medicare (1.45%, plus 0.9% above the additional
         Medicare threshold) and your state&apos;s income tax using its published brackets, deductions, exemptions and credits.
         Employee-paid state payroll taxes such as disability or paid-family-leave insurance are included where they apply.
       </p>
       <p>
-        We don&apos;t model itemized deductions, dependents and tax credits, local or city income taxes, or your specific W-4
+        Maryland county taxes and a user-entered Indiana county rate are supported. We exclude other local taxes, itemized deductions, dependents, federal tax credits and your specific W-4
         choices, so your actual withholding can differ. The result is an annual estimate divided evenly across your pay periods.
       </p>
 

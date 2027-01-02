@@ -4,27 +4,27 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { FaqItem } from "@/components/StructuredData";
 import ToolLayout from "@/components/ToolLayout";
-import { FEDERAL_2026 } from "@/lib/tax2026";
+import { FEDERAL_2027 } from "@/lib/tax2027";
 import { usd, usd0 } from "@/lib/calc";
 import PaycheckCalculator from "./PaycheckCalculator";
 import { calcPaycheck } from "@/lib/paycheck";
 
 const SLUG = "paycheck-calculator";
-const F = FEDERAL_2026;
+const F = FEDERAL_2027;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Paycheck Calculator 2026: Take-Home Pay, All 50 States",
+  title: "Paycheck Calculator 2027: Take-Home Pay, All 50 States",
   description:
-    "Estimate your take-home pay per paycheck after federal, state and FICA taxes. 2026 federal rules plus the latest tax tables for all 50 states and DC.",
+    "Estimate take-home pay after taxes and deductions. Choose 2027 or 2026 federal rules with 2026 state estimates for all 50 states and DC.",
   path: `/${SLUG}/`,
-  keywords: ["paycheck calculator", "take home pay calculator", "salary after tax 2026", "net pay calculator", "state paycheck calculator"],
+  keywords: ["paycheck calculator", "take home pay calculator", "salary after tax 2027", "net pay calculator", "state paycheck calculator"],
 });
 
 const faqs: FaqItem[] = [
   {
     question: "How is my take-home pay calculated?",
     answer:
-      "Start with your gross salary and subtract pre-tax deductions such as 401(k) contributions and health premiums. Then subtract federal income tax (using the 2026 brackets and standard deduction), Social Security, Medicare, and your state's income and payroll taxes. What's left is your take-home pay, divided across your paychecks.",
+      "Start with your gross salary and subtract pre-tax deductions such as 401(k) contributions and health premiums. Then subtract federal income tax (using the selected year’s brackets and standard deduction), Social Security, Medicare, and your state's income and payroll taxes. What's left is your take-home pay, divided across your paychecks.",
   },
   {
     question: "Why is my paycheck smaller than my salary divided by my pay periods?",
@@ -49,23 +49,25 @@ const faqs: FaqItem[] = [
 ];
 
 const exampleNet = (st: string) =>
-  calcPaycheck({ grossAnnual: 60_000, payPeriodsPerYear: 26, status: "single", stateCode: st, retirementPercent: 0, otherPretaxAnnual: 0 }).net;
+  calcPaycheck({ taxYear: 2027, grossAnnual: 60_000, payPeriodsPerYear: 26, status: "single", stateCode: st, retirementPercent: 0, otherPretaxAnnual: 0 }).net;
 // Worked example — single filer, Texas (no state or local income tax), $60k, biweekly
-const EX = calcPaycheck({ grossAnnual: 60_000, payPeriodsPerYear: 26, status: "single", stateCode: "TX", retirementPercent: 0, otherPretaxAnnual: 0 });
-const EX401 = calcPaycheck({ grossAnnual: 60_000, payPeriodsPerYear: 26, status: "single", stateCode: "TX", retirementPercent: 5, otherPretaxAnnual: 0 });
+const EX = calcPaycheck({ taxYear: 2027, grossAnnual: 60_000, payPeriodsPerYear: 26, status: "single", stateCode: "TX", retirementPercent: 0, otherPretaxAnnual: 0 });
+const EX401 = calcPaycheck({ taxYear: 2027, grossAnnual: 60_000, payPeriodsPerYear: 26, status: "single", stateCode: "TX", retirementPercent: 5, otherPretaxAnnual: 0 });
 const SS_MAX = F.socialSecurity.wageBase * F.socialSecurity.rate;
-const ANSWER = `On a $60,000 salary, a single filer in Texas takes home about ${usd0(exampleNet("TX"))} a year (${usd0(exampleNet("TX") / 26)} every two weeks) after federal income tax, Social Security and Medicare. In California it's about ${usd0(exampleNet("CA"))}.`;
+const ANSWER = `With 2027 federal rules and 2026 state tables, on a $60,000 salary, a single filer in Texas takes home about ${usd0(exampleNet("TX"))} a year (${usd0(exampleNet("TX") / 26)} every two weeks) after federal income tax, Social Security and Medicare. In California it's about ${usd0(exampleNet("CA"))}.`;
 
 export default function Page() {
   return (
     <ToolLayout
       slug={SLUG}
-      h1="Paycheck Calculator 2026"
+      h1="Paycheck Calculator 2027"
       answer={ANSWER}
-      intro="Your real take-home pay after federal, state, Social Security and Medicare taxes — for all 50 states and DC."
+      intro="Choose 2027 or 2026 federal taxes. State and local estimates use 2026 rules. The examples below use 2027 federal figures."
       calculator={<PaycheckCalculator />}
       faqs={faqs}
       sources={[
+        { label: "IRS — 2027 tax brackets and standard deductions", url: "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" },
+        { label: "IRS — 2027 retirement contribution limits", url: "https://www.irs.gov/pub/irs-drop/n-26-66.pdf" },
         { label: "IRS — Tax inflation adjustments for tax year 2026 (Rev. Proc. 2025-32)", url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" },
         { label: "Social Security Administration — Contribution and benefit base", url: "https://www.ssa.gov/oact/cola/cbb.html" },
         { label: "IRS — Topic 560, Additional Medicare Tax", url: "https://www.irs.gov/taxtopics/tc560" },
@@ -83,12 +85,12 @@ export default function Page() {
           dental and HSA/FSA premiums.
         </li>
         <li>
-          <strong>Federal income tax:</strong> we subtract the 2026 standard deduction ({usd0(F.stdDeduction.single)} single,{" "}
+          <strong>Federal income tax:</strong> we subtract the 2027 standard deduction ({usd0(F.stdDeduction.single)} single,{" "}
           {usd0(F.stdDeduction.married)} married filing jointly) and apply the progressive brackets from 10% to 37%. Each rate only
           applies to the slice of income inside its bracket.
         </li>
         <li>
-          <strong>Social Security:</strong> 6.2% of wages up to the 2026 wage base of {usd0(F.socialSecurity.wageBase)}.
+          <strong>Social Security:</strong> 6.2% of wages up to the 2027 wage base of {usd0(F.socialSecurity.wageBase)}.
         </li>
         <li>
           <strong>Medicare:</strong> 1.45% of all wages, plus 0.9% on wages above {usd0(F.medicare.additionalThreshold.single)}{" "}
@@ -106,9 +108,9 @@ export default function Page() {
         income tax are figured on the year as a whole and spread evenly across your checks.
       </p>
 
-      <h2>A worked example: $60,000, single, Texas</h2>
+      <h2>$60,000 a year in Texas after taxes</h2>
       <p>
-        Take a single filer earning $60,000 a year, paid every two weeks, living in Texas (no state or local income tax), with no
+        At 40 hours a week for 52 weeks, $60,000 equals {usd(60000 / 2080)} an hour before taxes. Take a single filer earning $60,000 a year, paid every two weeks, living in Texas (no state or local income tax), with no
         401(k) or pre-tax benefits:
       </p>
       <ol>
@@ -135,7 +137,7 @@ export default function Page() {
         {usd0(EX.net - EX401.net)} of spendable pay.
       </p>
 
-      <h2>2026 federal tax brackets</h2>
+      <h2>2027 federal tax brackets</h2>
       <p>For single filers, taxable income (after the standard deduction) is taxed like this:</p>
       <ul>
         {F.single.map((b, i) => {
@@ -164,16 +166,16 @@ export default function Page() {
           </p>
           <div className="flex flex-wrap gap-2">
             <Link href="/paycheck-calculator/?st=TX" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              🤠 Texas (0% tax)
+              🤠 Texas (no state wage income tax)
             </Link>
             <Link href="/paycheck-calculator/?st=FL" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              🌴 Florida (0% tax)
+              🌴 Florida (no state wage income tax)
             </Link>
             <Link href="/paycheck-calculator/?st=WA" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              🌲 Washington (0% tax)
+              🌲 Washington (no state wage income tax)
             </Link>
             <Link href="/paycheck-calculator/?st=NV" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
-              🏔️ Nevada (0% tax)
+              🏔️ Nevada (no state wage income tax)
             </Link>
             <Link href="/paycheck-calculator/?st=CA" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
               ☀️ California (1%–9.3%)
@@ -192,7 +194,7 @@ export default function Page() {
 
         <div className="my-4 not-prose">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
-            Compare take-home pay by salary:
+            Compare 2026 take-home pay by salary:
           </p>
           <div className="flex flex-wrap gap-2">
             <Link href="/take-home-pay-by-state/#salary-50000" className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-ivy-500 hover:text-ivy transition">
@@ -241,7 +243,7 @@ export default function Page() {
       <h2>Social Security and Medicare limits</h2>
       <p>
         Social Security stops once your wages for the year pass {usd0(F.socialSecurity.wageBase)}, so the most an employee pays in
-        2026 is {usd0(SS_MAX)}. Medicare has no cap, and an extra 0.9% applies to wages above{" "}
+        2027 is {usd0(SS_MAX)}. Medicare has no cap, and an extra 0.9% applies to wages above{" "}
         {usd0(F.medicare.additionalThreshold.single)} for a single filer. If you work two jobs, each employer withholds Social
         Security separately; any excess over the yearly maximum comes back as a credit on your tax return.
       </p>

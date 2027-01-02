@@ -23,7 +23,7 @@ const HOME_PER_CATEGORY = 6;
 
 const POPULAR = ["paycheck-calculator", "mortgage-payoff-calculator", "debt-payoff-calculator", "credit-card-payoff-calculator"];
 
-const TRUST = ["100% free", "No sign-up", "Calculations in your browser", "2026 tax data"];
+const TRUST = ["100% free", "No sign-up", "Calculations in your browser", "2027 federal paycheck estimates"];
 
 const STEPS: { icon: AnyIcon; title: string; text: string }[] = [
   { icon: "search", title: "Pick a calculator", text: "Paycheck, mortgage, debt, savings… search or browse below." },
@@ -111,7 +111,7 @@ export default function HomePage() {
         <div className="container-page grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-14">
           <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-semibold text-muted shadow-sm">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ivy-500" /> Updated for the 2026 tax year
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ivy-500" /> Paychecks: 2027 federal and 2026 state rules
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
               Free money calculators that show you{" "}
@@ -275,7 +275,7 @@ export default function HomePage() {
           <h2>How we keep the numbers right</h2>
           <p>
             Our loan tools use the standard amortization formula lenders use, run month by month. The paycheck calculator applies
-            the 2026 federal brackets, Social Security and Medicare rules and each state&apos;s published income tax rates. Every page
+            2027 or 2026 federal income and payroll tax rules with 2026 state tables. Every page
             lists its sources and assumptions, and our <Link href="/methodology/">methodology</Link> explains the math in plain
             English.
           </p>

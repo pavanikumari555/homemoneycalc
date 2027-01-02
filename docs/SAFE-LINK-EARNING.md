@@ -88,3 +88,11 @@ year, or about $521 a month. This comparison assumes a single filer taking the
 standard deduction, no pre-tax contributions and 26 pay periods. Most local taxes
 and differences in living costs are excluded. The CSV includes all four salaries
 and the state table years. Recheck the numbers if the payroll model changes.
+
+## 2 January 2027 update
+
+[PR 258](https://github.com/ashishb/personal-finance-awesome/pull/258) proposes one state comparison listing. The tracker records the submission and keeps the published reference empty until confirmed. A fork, an open PR and a published listing have different meanings.
+
+The existing daily report now runs the directory scan and checks the upstream Calculators list on its first run and every seven days after a successful check. Partial results retry on the next daily run. In Share & Promotion, the weekly check reports the presence of the study URL in the upstream README. It does not measure every inbound link on the web. No outreach is sent by this check.
+
+On 1 January the Search Console performance series ended on 29 December, before the 30 December deployment. The index snapshot counted 24 of 30 pages. Bonus tax and senior deduction had moved from unknown to discovered. Neither was indexed. Compare Google performance for 31 December through 6 January against 23–29 December once both windows are complete. Keep the deployment day out of both windows.

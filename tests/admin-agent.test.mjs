@@ -100,12 +100,15 @@ test("audit catches broken assets, wrong canonical, duplicate title and invalid 
   try {
     mkdirSync(join(root, "loan"));
     const html = (canonical, extra = "") => `<title>Same title</title><meta name="description" content="${"Useful calculator explanation. ".repeat(4)}"><link rel="canonical" href="${canonical}"><h1>Calculator</h1><p>${"original example ".repeat(180)}</p>${extra}`;
-    writeFileSync(join(root, "index.html"), html("https://example.com/"));
+    writeFileSync(join(root, "loan/table.csv"), "state,net");
+    writeFileSync(join(root, "index.html"), html("https://example.com/", '<a href="/loan/table.csv" download>Data</a><a href="/loan/missing.csv">Missing</a>'));
     writeFileSync(join(root, "loan/index.html"), html("https://example.com/wrong/", '<script src="/_next/static/missing.js"></script><script type="application/ld+json">not json</script>'));
     writeFileSync(join(root, "sitemap.xml"), "<urlset><url><loc>https://example.com/</loc></url><url><loc>https://example.com/loan/</loc></url></urlset>");
     const result = auditSite(root, "https://example.com");
     assert.equal(result.ran, true);
-    assert.ok(result.issues.some((i) => i.message.includes("Missing local asset")));
+    assert.ok(result.issues.some((i) => i.message.includes("Missing local asset → /loan/missing.csv")));
+    assert.ok(!result.issues.some((i) => i.message.includes("/loan/table.csv")));
+    assert.ok(result.issues.some((i) => i.message.includes("missing.js")));
     assert.ok(result.issues.some((i) => i.message.includes("Canonical does not match")));
     assert.ok(result.issues.some((i) => i.message.includes("Invalid JSON-LD")));
     assert.ok(result.issues.some((i) => i.message.includes("Duplicate title")));

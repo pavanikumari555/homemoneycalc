@@ -195,3 +195,17 @@ test("lychee result groups broken source links by URL and ignores timeouts",()=>
   // Sab theek ho to koi task nahi
   assert.ok(!actionPlan({date:"2026-11-16",sources:{gsc:true},health:{ran:true},sourceLinks:parseLinkCheck({unique:5,error_map:{}},"x")},{},"2026-11-16").some(t=>t.id==="source-links"));
 });
+
+test("weekly research distinguishes an upstream listing from an unavailable check and refreshes after seven days", async () => {
+  const { weeklyLinks, checkFinanceListing } = await import("../scripts/agent/research-links.mjs");
+  const fake = async url => new Response(url.includes("ashishb") ? "### Calculators\n1. [HomeMoney Calc](https://homemoneycalc.com/take-home-pay-by-state/)" :
+    url.includes("flaqai") ? "| 1 | [HN](<https://news.ycombinator.com/>) |" : '- <a href="https://news.ycombinator.com/submit">HN</a>');
+  const first = await weeklyLinks("2027-01-02", null, fake);
+  assert.equal(first.listing, "listed");
+  assert.equal(first.distinctKeys, 1);
+  assert.equal(first.matches[0].status, "already tracked");
+  const offline = async () => new Response("", {status:503});
+  assert.equal(await weeklyLinks("2027-01-08", first, offline), first);
+  assert.equal((await weeklyLinks("2027-01-09", first, offline)).listing, "unknown");
+  assert.equal(await checkFinanceListing(async () => new Response("### Calculators\n[Other](https://example.org/)")), "not-found");
+});

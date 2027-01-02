@@ -5,7 +5,7 @@ export const SALARIES = [50_000, 75_000, 100_000, 150_000];
 export const UPDATED = "2026-12-30";
 
 function netFor(code: string, gross: number) {
-  return calcPaycheck({ grossAnnual: gross, payPeriodsPerYear: 26, status: "single", stateCode: code, retirementPercent: 0, otherPretaxAnnual: 0 }).net;
+  return calcPaycheck({ taxYear: 2026, grossAnnual: gross, payPeriodsPerYear: 26, status: "single", stateCode: code, retirementPercent: 0, otherPretaxAnnual: 0 }).net;
 }
 
 export const rows = STATES.map((s) => ({ code: s.code, name: s.name, type: s.type, taxYear: s.taxYear, nets: SALARIES.map((g) => netFor(s.code, g)) })).sort(
